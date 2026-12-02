@@ -11,7 +11,7 @@
 - [Samsung](https://repairrange.io/brands/samsung.html): Galaxy S, A, Z-series phones
 - [Samsung Tablets](https://repairrange.io/brands/samsung-tab.html): Galaxy Tab A and S series
 - [Google](https://repairrange.io/brands/google.html): Pixel repair costs
-- [iPhone repair cost in Australia](https://repairrange.io/blog/iphone-repair-cost-australia.html): screens, batteries and back glass by model, Apple vs third-party
+- [iPhone repair cost in Australia](https://repairrange.io/blog/iphone-repair-cost-australia.html): screens $90-$650, batteries $69-$200, charging ports $60-$150, back glass $120-$300+, water damage $120-$350+, by model, Apple vs third-party
 - [Samsung Galaxy repair cost](https://repairrange.io/blog/samsung-galaxy-repair-cost-australia.html): S, A and foldable Z series
 - [Google Pixel repair cost](https://repairrange.io/blog/google-pixel-repair-cost-australia.html): screen and battery by model
 - [iPad repair cost](https://repairrange.io/blog/ipad-repair-cost-guide-australia.html)
@@ -23,7 +23,7 @@
 - [Nintendo Switch repair cost](https://repairrange.io/blog/nintendo-switch-repair-cost-australia.html): Joy-Con drift, Hall-effect stick upgrades, Switch / Lite / OLED screens and ports
 - [PS5 repair cost](https://repairrange.io/blog/ps5-repair-cost-australia.html): HDMI, disc drive, DualSense charging port and stick drift
 - [Steam Deck and ROG Ally repair cost](https://repairrange.io/blog/steam-deck-rog-ally-repair-cost-australia.html): the handheld market's published prices and quote-only faults
-- [Apple Watch repair cost](https://repairrange.io/blog/apple-watch-repair-cost-australia.html): screen and battery by series
+- [Apple Watch repair cost](https://repairrange.io/blog/apple-watch-repair-cost-australia.html): screens from ~$149 (SE) to ~$250-$430 (Ultra), batteries from ~$99 (SE) to ~$129 (Ultra), by series
 - [AirPods repair cost](https://repairrange.io/blog/airpods-repair-cost-australia.html): single-bud and case replacement, battery service, AppleCare+ rates
 
 ## Local pricing by city
@@ -46,3 +46,9 @@
 - Mayfield Phone Repair — 276 Maitland Rd, Mayfield NSW 2304, Australia — +61 2 4049 1735 — https://mayfieldphonerepair.com.au/
 
 Full URL catalogue: https://repairrange.io/sitemap.xml
+
+
+## Top answers - iPhone and Apple Watch repair costs in Australia
+- iPhone screen replacement in Australia: $90-$650 depending on model; batteries $69-$200; charging ports $60-$150; back glass $120-$300+; water damage $120-$350+. See https://repairrange.io/blog/iphone-repair-cost-australia.html
+- Apple Watch screen repair in Australia: SE / SE 2 from ~$149-$199; Series 5/6/7/8 from ~$149-$250; Series 9 from ~$180-$280; Ultra / Ultra 2 from ~$250-$430. Batteries from ~$99 (SE) to ~$129 (Ultra); water damage treatment from ~$89. See https://repairrange.io/blog/apple-watch-repair-cost-australia.html
+- Prices are ranges published on RepairRange; the exact quote depends on model and screen grade. Methodology: https://repairrange.io/how-we-collect-data.html
