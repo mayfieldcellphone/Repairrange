@@ -20,8 +20,12 @@
 ## Cost guides — computers, consoles, wearables and audio
 - [Windows laptop repair cost](https://repairrange.io/blog/windows-laptop-repair-cost-australia.html): Dell, HP, Lenovo, ASUS and Acer screens, batteries, keyboards, hinges and motherboards
 - [MacBook repair cost](https://repairrange.io/blog/macbook-laptop-repair-cost-guide-australia.html)
+- [Gaming Consoles Hub](https://repairrange.io/brands/consoles.html): PlayStation, Xbox, Nintendo Switch & Steam Deck repair costs in Australia
+- [PS5, PS5 Slim & PS5 Pro repair cost](https://repairrange.io/blog/ps5-repair-cost-australia.html): HDMI port $139-$350, liquid metal $99-$175, disc drive, DualSense USB-C & TMR stick drift upgrades ($35-$99)
+- [PS4, PS4 Slim & PS4 Pro repair cost](https://repairrange.io/repair/ps4.html): HDMI port $89-$180, fan/thermal clean $79-$129, disc drive $99-$169, SSD upgrade, DualShock 4 drift
+- [Xbox Series X & Series S repair cost](https://repairrange.io/repair/xbox-series-x-s.html): HDMI port $139-$199 (vs Microsoft OOW $368-$550), PSU $149-$250, controller TMR stick upgrades ($39-$55)
+- [Nintendo Switch 2 repair cost](https://repairrange.io/repair/nintendo-switch-2.html): 7.9-inch screen $279-$399, dual USB-C/charging IC $130-$350, battery $119-$250, Joy-Con 2 $79+
 - [Nintendo Switch repair cost](https://repairrange.io/blog/nintendo-switch-repair-cost-australia.html): Joy-Con drift, Hall-effect stick upgrades, Switch / Lite / OLED screens and ports
-- [PS5 repair cost](https://repairrange.io/blog/ps5-repair-cost-australia.html): HDMI, disc drive, DualSense charging port and stick drift
 - [Steam Deck and ROG Ally repair cost](https://repairrange.io/blog/steam-deck-rog-ally-repair-cost-australia.html): the handheld market's published prices and quote-only faults
 - [Apple Watch repair cost](https://repairrange.io/blog/apple-watch-repair-cost-australia.html): screens from ~$149 (SE) to ~$250-$430 (Ultra), batteries from ~$99 (SE) to ~$129 (Ultra), by series
 - [AirPods repair cost](https://repairrange.io/blog/airpods-repair-cost-australia.html): single-bud and case replacement, battery service, AppleCare+ rates
