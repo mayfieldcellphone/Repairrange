@@ -108,7 +108,6 @@ https://www.repairrange.io/*  https://repairrange.io/:splat  301
 /blog  /blog.html  301
 /repair  /repair/phone-repair-costs-australia.html  301
 /repair/iphone-16-pro-max.html  /repair/iphone-16-pro.html  301
-/repair/pixel-8.html  /repair/pixel-8-pro.html  301
 /brands/google-repair-costs.html  /brands/google.html  301
 /brands/watch-repair-costs.html  /brands.html  301
 /brands/oppo-repair-costs.html  /brands.html  301
@@ -377,16 +376,8 @@ https://www.repairrange.io/*  https://repairrange.io/:splat  301
 /repair/pixel-5  /brands/google.html  301
 /repair/pixel-5a.html  /brands/google.html  301
 /repair/pixel-5a  /brands/google.html  301
-/repair/pixel-6.html  /brands/google.html  301
-/repair/pixel-6  /brands/google.html  301
-/repair/pixel-6-pro.html  /brands/google.html  301
-/repair/pixel-6-pro  /brands/google.html  301
 /repair/pixel-6a.html  /brands/google.html  301
 /repair/pixel-6a  /brands/google.html  301
-/repair/pixel-7.html  /brands/google.html  301
-/repair/pixel-7  /brands/google.html  301
-/repair/pixel-7-pro.html  /brands/google.html  301
-/repair/pixel-7-pro  /brands/google.html  301
 /repair/pixel-7a.html  /brands/google.html  301
 /repair/pixel-7a  /brands/google.html  301
 /repair/pixel-8a.html  /brands/google.html  301

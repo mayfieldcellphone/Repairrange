@@ -2,8 +2,8 @@
 <html lang="en-AU">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://repairrange.io/unlock/reset.html">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://repairrange.io/unlock/index.html">
 <title>How to Reset Your Phone — Step by Step — RepairRange</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="website">
@@ -346,10 +346,9 @@ function render(){
   const g=METHODS[m.g];
   document.title=`How to Reset ${m.n} \u2014 RepairRange`;
   document.querySelector('meta[name=description]').content=`How to soft reset, factory reset, and recovery mode reset a ${m.n}. Step-by-step with button combinations. Works for ${m.b} ${m.n} (${m.yr}).`;
-  const canonEl=document.querySelector('link[rel="canonical"]');
-  if(canonEl)canonEl.href='https://repairrange.io/unlock/reset.html?m='+slug;
+  const brandUnlockUrl = m.b === 'Apple' ? '../unlock/iphone.html' : (m.b === 'Samsung' ? '../unlock/samsung.html' : '../unlock.html');
   el.innerHTML=`
-  <nav class="flex items-center gap-2 text-xs text-muted mb-8"><a href="/" class="ed-link hover:text-teal">Home</a><span>/</span><a href="../unlock.html" class="ed-link hover:text-teal">Unlock</a><span>/</span><a href="reset.html" class="ed-link hover:text-teal">Reset Guides</a><span>/</span><span class="text-ink">${m.n}</span></nav>
+  <nav class="flex items-center gap-2 text-xs text-muted mb-8"><a href="/" class="ed-link hover:text-teal">Home</a><span>/</span><a href="../unlock.html" class="ed-link hover:text-teal">Unlock</a><span>/</span><a href="index.html" class="ed-link hover:text-teal">Reset Guides</a><span>/</span><span class="text-ink">${m.n}</span></nav>
   <p class="eyebrow mb-4">${m.b} \u00b7 ${m.yr}</p>
   <h1 class="display text-3xl md:text-5xl text-ink mb-6">How to reset a ${m.n}.</h1>
   <p class="text-lg text-muted leading-relaxed mb-4">Three reset methods for the ${m.n} \u2014 soft reset (no data loss), factory reset via Settings (you know your passcode), and factory reset via Recovery Mode (forgotten passcode). Biometric: ${g.biometric}.</p>
@@ -362,8 +361,8 @@ function render(){
   <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rr-line)">
   <p class="eyebrow mb-3">Need more?</p>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <a href="../unlock/${m.b==='Apple'?'iphone':'samsung'}.html" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">Full unlock guide for ${m.b}</p><p class="text-xs text-muted">Carrier unlock, activation lock, and more.</p></a>
-  <a href="../repair/phone-repair-costs-australia.html?m=${slug}" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">${m.n} repair pricing</p><p class="text-xs text-muted">Screen, battery, and port replacement costs.</p></a>
+  <a href="${brandUnlockUrl}" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">Full unlock guide for ${m.b}</p><p class="text-xs text-muted">Carrier unlock, activation lock, and more.</p></a>
+  <a href="../repair/phone-repair-costs-australia.html" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">${m.n} repair pricing</p><p class="text-xs text-muted">Screen, battery, and port replacement costs.</p></a>
   </div></div>`;
 }
 
@@ -377,15 +376,13 @@ function renderMethod(method){
 }
 
 function renderIndex(el){
-  const canonEl=document.querySelector('link[rel="canonical"]');
-  if(canonEl)canonEl.href='https://repairrange.io/unlock/reset.html';
   document.title='Phone Reset Guides \u2014 Every Model \u2014 RepairRange';
   const brands={};
   Object.entries(DB).forEach(([slug,m])=>{if(!brands[m.b])brands[m.b]=[];brands[m.b].push({slug,n:m.n,yr:m.yr});});
   let cards='';
   Object.entries(brands).forEach(([brand,models])=>{
     cards+=`<div class="mb-10"><p class="eyebrow mb-4">${brand}</p><div class="grid grid-cols-2 md:grid-cols-3 gap-3">`;
-    models.sort((a,b)=>b.yr-a.yr).forEach(m=>{cards+=`<a href="?m=${m.slug}" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">${m.n}</p><p class="text-xs text-muted">${m.yr}</p></a>`;});
+    models.sort((a,b)=>b.yr-a.yr).forEach(m=>{cards+=`<a href="?m=${m.slug}" rel="nofollow" class="card p-4 block hover:border-ink"><p class="font-medium text-sm text-ink">${m.n}</p><p class="text-xs text-muted">${m.yr}</p></a>`;});
     cards+=`</div></div>`;
   });
   el.innerHTML=`
