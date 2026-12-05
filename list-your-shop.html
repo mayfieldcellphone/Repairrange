@@ -71,6 +71,13 @@
     .msg.ok { display:block; background:#ecfdf5; border:1px solid #a7f3d0; }
     .msg.err { display:block; background:#fff7ed; border:1px solid #fed7aa; }
     .msg a { color:var(--rr-teal-700); font-weight:600; }
+    .notice-box { background:#F3F4F1; border-left:4px solid var(--rr-teal-700); padding:1rem 1.25rem; margin:0 0 1.5rem; font-size:0.875rem; line-height:1.6; color:var(--rr-ink); }
+    .notice-box p { margin:0 0 0.5rem; }
+    .notice-box p:last-child { margin-bottom:0; }
+    .notice-box a { color:var(--rr-teal-700); font-weight:600; text-decoration:underline; }
+    .checkbox-field { display:flex; align-items:flex-start; gap:0.65rem; margin-top:1.25rem; padding:0.85rem 1rem; background:#FAFAF9; border:1px solid var(--rr-line); border-radius:2px; }
+    .checkbox-field input[type="checkbox"] { width:1.1rem; height:1.1rem; margin-top:0.15rem; flex-shrink:0; accent-color:var(--rr-teal-700); cursor:pointer; }
+    .checkbox-field label { font-size:0.875rem; font-weight:600; color:var(--rr-ink); cursor:pointer; line-height:1.45; }
     .faq-q { font-family:'Fraunces',serif; font-size:1.0625rem; margin:1.75rem 0 0.4rem; }
     .faq-a { margin:0; color:var(--rr-muted); font-size:0.9375rem; line-height:1.6; }
   </style>
@@ -109,6 +116,11 @@
       <h2>Request your free listing</h2>
       <p class="sub">Takes a minute. We'll be in touch within one business day to get your shop live.</p>
 
+      <div class="notice-box" id="eligibilityNotice">
+        <p><strong>Free listings are open to phone repair shops worldwide.</strong> Australian shops appear on their city page; shops outside Australia appear on our <a href="/locations/international.html">international listings page</a>.</p>
+        <p><strong>Newcastle / Hunter exclusion:</strong> We don't list shops in Newcastle or the Hunter &mdash; that's our home patch, served by Mayfield Phone Repair (276 Maitland Rd, Mayfield NSW).</p>
+      </div>
+
       <form id="listingForm" novalidate>
         <div class="hp" aria-hidden="true">
           <label>Leave this empty
@@ -122,8 +134,16 @@
             <input id="business" name="business" type="text" required autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="suburb">Suburb / town <span class="req">*</span></label>
-            <input id="suburb" name="suburb" type="text" required autocomplete="address-level2" />
+            <label for="suburb">Suburb <span class="req">*</span></label>
+            <input id="suburb" name="suburb" type="text" required placeholder="e.g. Parramatta or Latham" />
+          </div>
+          <div class="field">
+            <label for="city">City / town <span class="req">*</span></label>
+            <input id="city" name="city" type="text" required autocomplete="address-level2" placeholder="e.g. Sydney, Melbourne, New York" />
+          </div>
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <input id="country" name="country" type="text" required autocomplete="country-name" value="Australia" />
           </div>
           <div class="field">
             <label for="name">Your name <span class="req">*</span></label>
@@ -149,6 +169,11 @@
             <label for="services">What do you repair? (optional)</label>
             <textarea id="services" name="services" placeholder="e.g. phones, tablets, laptops &mdash; same-day screen repairs, 12-month warranty"></textarea>
           </div>
+        </div>
+
+        <div class="checkbox-field">
+          <input id="notNewcastleHunter" name="not_newcastle_hunter" type="checkbox" required />
+          <label for="notNewcastleHunter">My shop is NOT located in Newcastle or the Hunter region. <span class="req">*</span></label>
         </div>
 
         <button class="submit" type="submit" id="submitBtn">Request my free listing</button>
@@ -189,13 +214,14 @@
        email so a lead is never lost. */
     const FORM_EMAIL = "mayfieldphonerepair@gmail.com";
     const ENDPOINT = "https://formsubmit.co/ajax/" + FORM_EMAIL;
+    const RELAY_URL = "https://selfrepairkit.com.au/api/repairrange-listing";
 
     const params = new URLSearchParams(location.search);
     const cityParam = params.get("city") || "";
     if (cityParam) {
       const pretty = cityParam.replace(/[-+]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const suburb = document.getElementById("suburb");
-      if (!suburb.value) suburb.value = pretty;
+      const cityInput = document.getElementById("city");
+      if (cityInput && !cityInput.value) cityInput.value = pretty;
     }
 
     const form = document.getElementById("listingForm");
@@ -203,6 +229,21 @@
     const msg = document.getElementById("msg");
 
     function show(type, html) { msg.className = "msg " + type; msg.innerHTML = html; }
+
+    function isNewcastleOrHunter(cityText, suburbText) {
+      const combined = ((cityText || "") + " " + (suburbText || "")).trim();
+      if (/\b(newcastle|maitland|cessnock|lake\s+macquarie|port\s+stephens|hunter)\b/i.test(combined)) {
+        return true;
+      }
+      const postcodes = combined.match(/\b\d{4}\b/g) || [];
+      for (const pc of postcodes) {
+        const n = parseInt(pc, 10);
+        if ((n >= 2280 && n <= 2330) || (n >= 2320 && n <= 2333)) {
+          return true;
+        }
+      }
+      return false;
+    }
 
     function mailtoFallback(data) {
       const body = Object.entries(data)
@@ -220,7 +261,7 @@
 
       if (form.company_website.value.trim() !== "") return; // bot
 
-      const required = ["business", "suburb", "name", "phone", "email"];
+      const required = ["business", "suburb", "city", "country", "name", "phone", "email"];
       for (const id of required) {
         if (!form[id].value.trim()) {
           show("err", "Please fill in the fields marked with *.");
@@ -229,27 +270,67 @@
         }
       }
 
+      if (isNewcastleOrHunter(form.city.value, form.suburb.value)) {
+        show("err", "Sorry — we don't list shops in the Newcastle / Hunter region. Mayfield Phone Repair serves that area.");
+        form.city.focus();
+        return;
+      }
+
+      if (!form.not_newcastle_hunter.checked) {
+        show("err", "Please tick the box to confirm your shop is NOT located in Newcastle or the Hunter region.");
+        form.not_newcastle_hunter.focus();
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "Sending…";
 
-      const data = Object.fromEntries(new FormData(form).entries());
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
       data.source_city = cityParam;
       data.page = location.href;
       data._subject = "New free listing request — " + data.business;
       data._template = "table";
 
-      try {
+      const relayPayload = {
+        shopName: (fd.get("business") || "").toString().trim(),
+        suburb: (fd.get("suburb") || "").toString().trim(),
+        city: (fd.get("city") || "").toString().trim(),
+        country: (fd.get("country") || "").toString().trim(),
+        yourName: (fd.get("name") || "").toString().trim(),
+        phone: (fd.get("phone") || "").toString().trim(),
+        email: (fd.get("email") || "").toString().trim(),
+        website: (fd.get("website") || "").toString().trim(),
+        hours: (fd.get("hours") || "").toString().trim(),
+        services: (fd.get("services") || "").toString().trim()
+      };
+
+      const relayPromise = fetch(RELAY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(relayPayload)
+      }).catch(() => null);
+
+      const emailPromise = (async () => {
         const res = await fetch(ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(data)
         });
         const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.success === "false" || out.success === false) throw new Error(out.message || "send failed");
+        if (!res.ok || out.success === "false" || out.success === false) {
+          throw new Error(out.message || "send failed");
+        }
+        return out;
+      })();
+
+      const [, emailResult] = await Promise.allSettled([relayPromise, emailPromise]);
+
+      if (emailResult.status === "fulfilled") {
         form.reset();
         show("ok", "Thanks — that's come through. We'll be in touch within one business day to get your shop live.");
         btn.textContent = "Request received ✓";
-      } catch (err) {
+      } else {
         show("err", "That didn't send — our fault, not yours. "
           + "<a href='" + mailtoFallback(data) + "'>Click here to send the same details by email</a> "
           + "(it opens a pre-filled message), or call the shop details on your city page.");
