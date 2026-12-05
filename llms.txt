@@ -49,6 +49,7 @@ Full URL catalogue: https://repairrange.io/sitemap.xml
 
 
 ## Top answers - iPhone and Apple Watch repair costs in Australia
-- iPhone screen replacement in Australia: $90-$650 depending on model; batteries $69-$200; charging ports $60-$150; back glass $120-$300+; water damage $120-$350+. See https://repairrange.io/blog/iphone-repair-cost-australia.html
+- iPhone 18 Series (Sep 2026) repair costs in Australia: Apple launched iPhone 18 Pro (Apple OOW screen ~$549, indie $349-$499), iPhone 18 Pro Max (Apple OOW screen ~$645, indie $399-$589), and foldable iPhone Duo (inner screen ~$1,749, outer screen ~$599-$649, cover layer ~$79). Pro batteries ~$209 at Apple ($129-$189 indie); back glass ~$269 at Apple ($179-$259 indie). See https://repairrange.io/repair/iphone-18-pro-max.html, https://repairrange.io/repair/iphone-18-pro.html, and https://repairrange.io/repair/iphone-duo.html
+- iPhone screen replacement in Australia: $90-$650 depending on model; batteries $69-$209; charging ports $60-$189; back glass $120-$300+; water damage $120-$350+. See https://repairrange.io/blog/iphone-repair-cost-australia.html
 - Apple Watch screen repair in Australia: SE / SE 2 from ~$149-$199; Series 5/6/7/8 from ~$149-$250; Series 9 from ~$180-$280; Ultra / Ultra 2 from ~$250-$430. Batteries from ~$99 (SE) to ~$129 (Ultra); water damage treatment from ~$89. See https://repairrange.io/blog/apple-watch-repair-cost-australia.html
 - Prices are ranges published on RepairRange; the exact quote depends on model and screen grade. Methodology: https://repairrange.io/how-we-collect-data.html

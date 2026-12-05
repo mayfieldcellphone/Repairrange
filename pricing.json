@@ -188,6 +188,69 @@
     "quote_required_policy": "A row with quote_required MUST still render, with its model name, its available tiers, and a clear 'ask for a quote' call to action. It must never render a price, an estimate, or a dash. These rows exist to be found in search, not to be filled in later."
   },
   "models": {
+    "iPhone 18 Pro Max": {
+      "band": "current",
+      "screen": {
+        "aft_oled": [
+          399,
+          529
+        ],
+        "refurb_oem": [
+          529,
+          589
+        ]
+      },
+      "genuine_original": "special_order",
+      "battery": [
+        129,
+        189
+      ],
+      "apple_oow": 645,
+      "verified": "2026-12-05",
+      "price_advantage_on_oem": "partial"
+    },
+    "iPhone 18 Pro": {
+      "band": "current",
+      "screen": {
+        "aft_oled": [
+          349,
+          449
+        ],
+        "refurb_oem": [
+          449,
+          499
+        ]
+      },
+      "genuine_original": "special_order",
+      "battery": [
+        129,
+        189
+      ],
+      "apple_oow": 549,
+      "verified": "2026-12-05",
+      "price_advantage_on_oem": "partial"
+    },
+    "iPhone Duo": {
+      "band": "current",
+      "screen": {
+        "aft_oled": [
+          429,
+          589
+        ],
+        "refurb_oem": [
+          1649,
+          1749
+        ]
+      },
+      "genuine_original": "special_order",
+      "battery": [
+        249,
+        369
+      ],
+      "apple_oow": 1749,
+      "verified": "2026-12-05",
+      "price_advantage_on_oem": "none"
+    },
     "iPhone 17 Pro Max": {
       "band": "current",
       "screen": {
