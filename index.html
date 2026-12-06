@@ -57,6 +57,14 @@
 .btn-primary:hover{background:var(--rr-amber-600,#d97706);color:#fff;transform:translateY(-1px);}
 .mobile-menu{transition:all 300ms ease-in-out;}
 @media (max-width:768px){.mobile-menu.hidden{display:none;}.mobile-menu:not(.hidden){display:block;}}
+.rr-promo-banner{background:var(--rr-teal-900,#0c4a45);color:#fff;border-bottom:1px solid rgba(255,255,255,0.12);font-size:0.8125rem;line-height:1.45;}
+.rr-promo-banner-inner{max-width:72rem;margin:0 auto;padding:0.55rem 2.5rem;display:flex;align-items:center;justify-content:center;position:relative;}
+.rr-promo-banner-link{color:#fff;text-decoration:none;text-align:center;}
+.rr-promo-banner-link strong{color:var(--rr-amber-500,#F59E0B);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;}
+.rr-promo-banner-link:hover strong{color:#fde68a;}
+.rr-promo-banner-close{position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:transparent;border:0;color:rgba(255,255,255,0.75);font-size:1.125rem;line-height:1;padding:0.25rem 0.45rem;cursor:pointer;}
+.rr-promo-banner-close:hover{color:#fff;}
+@media (max-width:768px){.rr-promo-banner{font-size:0.78rem;}.rr-promo-banner-inner{padding:0.55rem 2.25rem 0.55rem 0.85rem;justify-content:flex-start;}.rr-promo-banner-link{text-align:left;}.rr-promo-banner-close{right:0.4rem;}}
 
     </style>
 
@@ -92,6 +100,14 @@
 <meta name="google-site-verification" content="gBw3D4AGaqCG99inkMwiZIpwwdxDLGyrz3-7KrV1cas" />
 </head>
 <body class="bg-mesh">
+
+    <div class="rr-promo-banner" id="rrFreeListingBanner" role="region" aria-label="Free shop listing announcement">
+        <div class="rr-promo-banner-inner">
+            <a href="/list-your-shop.html" class="rr-promo-banner-link">Own a phone repair shop? Get listed free on RepairRange &mdash; reach local customers searching for repairs near them. <strong>List your shop free &rarr;</strong></a>
+            <button type="button" class="rr-promo-banner-close" id="rrFreeListingBannerClose" aria-label="Dismiss banner">&times;</button>
+        </div>
+    </div>
+    <script>(function(){try{var b=document.getElementById('rrFreeListingBanner');if(!b)return;if(sessionStorage.getItem('rr_free_listing_banner_dismissed')==='1'){b.style.display='none';return;}var c=document.getElementById('rrFreeListingBannerClose');if(c)c.addEventListener('click',function(){b.style.display='none';try{sessionStorage.setItem('rr_free_listing_banner_dismissed','1');}catch(e){}});}catch(e){}})();</script>
 
     <header class="border-b border-line bg-white/80 backdrop-blur-md sticky top-0 z-50"><nav class="max-w-6xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between"><a href="/" class="flex items-center gap-2"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" class="text-teal"><rect x="1" y="1" width="26" height="26" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 19 L8 9 L14 9 Q17 9 17 12 Q17 14.5 14.5 14.8 L18 19 M12 14.8 L8 14.8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="font-serif text-xl font-bold tracking-tight text-ink">RepairRange</span></a><div class="hidden md:flex items-center gap-6 text-sm"><a href="/brands.html" class="ed-link text-ink hover:text-teal">Brands</a><a href="/repair/phone-repair-costs-australia.html" class="ed-link text-ink hover:text-teal">Repairs</a><a href="/phone-plans.html" class="ed-link text-ink hover:text-teal">Phone Plans</a><a href="/fix.html" class="ed-link text-ink hover:text-teal">Troubleshoot</a><a href="/unlock/index.html" class="ed-link text-ink hover:text-teal">Phone Unlock</a><a href="/calculator.html" class="ed-link text-ink hover:text-teal">Calculator</a><a href="/locations.html" class="ed-link text-ink hover:text-teal">Locations</a><a href="/blog.html" class="ed-link text-teal">Blog</a><a href="/calculator.html" class="btn btn-primary text-sm">Get a Quote</a></div><button class="mobile-menu-button md:hidden text-ink" aria-label="Toggle menu"><i data-lucide="menu" class="w-6 h-6"></i></button></nav><div class="mobile-menu hidden md:hidden border-t border-line bg-paper"><div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1"><a href="/brands.html" class="py-2 text-ink hover:text-teal">Brands</a><a href="/repair/phone-repair-costs-australia.html" class="py-2 text-ink hover:text-teal">Repairs</a><a href="/phone-plans.html" class="py-2 text-ink hover:text-teal">Phone Plans</a><a href="/fix.html" class="py-2 text-ink hover:text-teal">Troubleshoot</a><a href="/unlock/index.html" class="py-2 text-ink hover:text-teal">Phone Unlock</a><a href="/calculator.html" class="py-2 text-ink hover:text-teal">Calculator</a><a href="/locations.html" class="py-2 text-ink hover:text-teal">Locations</a><a href="/blog.html" class="py-2 text-teal">Blog</a></div></div></header>
 
