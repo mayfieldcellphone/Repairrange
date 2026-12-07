@@ -218,6 +218,10 @@
 
     const params = new URLSearchParams(location.search);
     const cityParam = params.get("city") || "";
+    const utmSource = (params.get("utm_source") || "").trim();
+    const utmMedium = (params.get("utm_medium") || "").trim();
+    const utmCampaign = (params.get("utm_campaign") || "").trim();
+    const utmContent = (params.get("utm_content") || "").trim();
     if (cityParam) {
       const pretty = cityParam.replace(/[-+]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
       const cityInput = document.getElementById("city");
@@ -288,6 +292,10 @@
       const fd = new FormData(form);
       const data = Object.fromEntries(fd.entries());
       data.source_city = cityParam;
+      if (utmSource) data.utm_source = utmSource;
+      if (utmMedium) data.utm_medium = utmMedium;
+      if (utmCampaign) data.utm_campaign = utmCampaign;
+      if (utmContent) data.utm_content = utmContent;
       data.page = location.href;
       data._subject = "New free listing request — " + data.business;
       data._template = "table";
@@ -302,7 +310,12 @@
         email: (fd.get("email") || "").toString().trim(),
         website: (fd.get("website") || "").toString().trim(),
         hours: (fd.get("hours") || "").toString().trim(),
-        services: (fd.get("services") || "").toString().trim()
+        services: (fd.get("services") || "").toString().trim(),
+        pageUrl: location.href,
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+        utm_content: utmContent
       };
 
       const relayPromise = fetch(RELAY_URL, {
