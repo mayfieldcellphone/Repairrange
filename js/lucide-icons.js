@@ -60,18 +60,4 @@
       }
     }
   };
-
-  // Sitewide ChatBird widget for RepairRange (loaded once across all RepairRange pages).
-  (function(){
-    try {
-      var p = (window.location && window.location.pathname) || '';
-      if (/^\/(selfrepairkit|chatbird|channel-planner)/i.test(p)) return;
-      if (window.__chatdeskLoaded || document.querySelector('script[src*="chatdesk.31-97-66-240.sslip.io/widget.js"]')) return;
-      var s = document.createElement('script');
-      s.src = 'https://chatdesk.31-97-66-240.sslip.io/widget.js';
-      s.setAttribute('data-key', 'F47t-JCfYAQEAvIl');
-      s.async = true;
-      (document.head || document.documentElement).appendChild(s);
-    } catch (e) {}
-  })();
 })();

@@ -159,6 +159,7 @@ def build_full_html_page(article_data):
             {article_data['html_body']}
         </div>
     </article>
+<script src="https://chatdesk.31-97-66-240.sslip.io/widget.js" data-key="F47t-JCfYAQEAvIl" async></script>
 </body>
 </html>"""
     return template
