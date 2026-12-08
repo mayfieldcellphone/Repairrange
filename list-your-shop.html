@@ -214,14 +214,12 @@
 
   <script>
     /* Lead delivery.
-       FORM_EMAIL is where listing requests land. To move them elsewhere later
-       (a shared inbox, a CRM address), change this one line.
-       Submissions POST to FormSubmit's AJAX endpoint, which returns JSON with
-       CORS headers — unlike the old Apps Script endpoint, a failure here is
-       visible rather than silent, and any failure falls back to a pre-filled
-       email so a lead is never lost. */
-    const FORM_EMAIL = "mayfieldphonerepair@gmail.com";
-    const ENDPOINT = "https://formsubmit.co/ajax/" + FORM_EMAIL;
+       All listing requests POST to RepairRange's VPS relay, which forwards
+       directly into ChatBird (RepairRange inbox) with full UTM source tagging
+       and keeps the private ChatBird lead token off public GitHub Pages HTML.
+       If the relay is ever unreachable, a pre-filled mailto fallback ensures
+       no lead is lost. */
+    const FALLBACK_EMAIL = "mayfieldphonerepair@gmail.com";
     const RELAY_URL = "https://selfrepairkit.com.au/api/repairrange-listing";
 
     const params = new URLSearchParams(location.search);
@@ -262,7 +260,7 @@
         .filter(([k, v]) => v && k !== "company_website" && k !== "_subject" && k !== "_template")
         .map(([k, v]) => k.replace(/_/g, " ") + ": " + v)
         .join("\n");
-      return "mailto:" + FORM_EMAIL
+      return "mailto:" + FALLBACK_EMAIL
         + "?subject=" + encodeURIComponent("Free listing request — " + (data.business || "repair shop"))
         + "&body=" + encodeURIComponent(body);
     }
@@ -326,28 +324,20 @@
         utm_content: utmContent
       };
 
-      const relayPromise = fetch(RELAY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(relayPayload)
-      }).catch(() => null);
-
-      const emailPromise = (async () => {
-        const res = await fetch(ENDPOINT, {
+      let sentOk = false;
+      try {
+        const res = await fetch(RELAY_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data)
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(relayPayload)
         });
         const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.success === "false" || out.success === false) {
-          throw new Error(out.message || "send failed");
-        }
-        return out;
-      })();
+        sentOk = Boolean(res.ok && out.success);
+      } catch (err) {
+        sentOk = false;
+      }
 
-      const [, emailResult] = await Promise.allSettled([relayPromise, emailPromise]);
-
-      if (emailResult.status === "fulfilled") {
+      if (sentOk) {
         form.reset();
         show("ok", "Thanks — that's come through. We'll be in touch within one business day to get your shop live.");
         btn.textContent = "Request received ✓";
